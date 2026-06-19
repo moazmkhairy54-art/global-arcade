@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ممر الألعاب العالمي | Global Arcade - ألعاب أندرويد وكمبيوتر</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0d0d18;
+            color: #fff;
+        }
+        .top-bar {
+            background-color: #1a1a2e;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #00f2fe;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #00f2fe;
+            text-shadow: 0 0 10px #00f2fe;
+        }
+        /* صندوق البحث الذكي عن كل ألعاب الدنيا */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            width: 100%;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: 2px solid #333;
+            background-color: #111;
+            color: white;
+            font-size: 1rem;
+        }
+        .search-box input:focus {
+            border-color: #00f2fe;
+            outline: none;
+        }
+        .search-box button {
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            color: black;
+            border: none;
+            padding: 0 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        header {
+            background: linear-gradient(180deg, #1a1a2e 0%, #0d0d18 100%);
+            padding: 30px 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            color: #fff;
+        }
+        header p {
+            color: #00f2fe;
+            margin: 10px 0 0 0;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        /* نافذة تشغيل الألعاب اللانهائية */
+        .game-display-section {
+            background-color: #16162a;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.15);
+            margin-bottom: 30px;
+        }
+        .iframe-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* شاشة عرض 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background-color: #000;
+        }
+        .iframe-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .tag-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .tag {
+            display: inline-block;
+            background-color: #1f1f3e;
+            color: #00f2fe;
+            padding: 8px 18px;
+            margin: 5px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .tag:hover {
+            background-color: #00f2fe;
+            color: #000;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #06060c;
+            color: #555;
+            margin-top: 50px;
+            border-top: 1px solid #111;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي مع محرك البحث الشامل -->
+    <div class="top-bar">
+        <div class="logo">🎮 Global Arcade</div>
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="ابحث عن أي لعبة في الدنيا (سيارات، طخ، سبايدرمان)...">
+            <button onclick="searchGame()">بحث</button>
+        </div>
+    </div>
+
+    <header>
+        <h1>ممر الألعاب العالمي الأكبر مجاناً</h1>
+        <p>أقوى ألعاب الأندرويد والكمبيوتر تعمل مباشرة بدون أي تحميل!</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- الأقسام السريعة المجهزة مسبقاً للزوار -->
+        <div class="tag-container">
+            <div class="tag" onclick="changeCategory('action')">💥 ألعاب أكشن وطخ</div>
+            <div class="tag" onclick="changeCategory('racing')">🏎️ سباق سيارات</div>
+            <div class="tag" onclick="changeCategory('android')">📱 ألعاب أندرويد شهيرة</div>
+            <div class="tag" onclick="changeCategory('pc')">💻 ألعاب كمبيوتر خفيفة</div>
+            <div class="tag" onclick="changeCategory('puzzle')">🧩 ألعاب ذكاء وألغاز</div>
+        </div>
+
+        <!-- المسرح الرئيسي للألعاب والبحث -->
+        <div class="game-display-section">
+            <h2 id="game-status" style="color: #00f2fe; text-align: center; margin-top: 0; font-size: 1.3rem;">تصفح آلاف الألعاب بالأسفل أو ابحث عما تحب 🔍</h2>
+            <div class="iframe-wrapper">
+                <!-- المحرك المدمج الذي يجلب كل الألعاب مجاناً ويتغير مع البحث -->
+                <iframe id="main-arcade-engine" src="https://gamesnacks.com"></iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>جميع ألعاب الأندرويد والكمبيوتر المجانية في مكان واحد © 2026</p>
+    </footer>
+
+    <!-- محرك التحكم البرمجي في جلب الألعاب -->
+    <script>
+        // دالة البحث الذكي عن أي لعبة في الدنيا
+        function searchGame() {
+            const query = document.getElementById('search-input').value.trim();
+            if (query === "") {
+                alert("من فضلك اكتب اسم اللعبة أولاً لكي نبحث عنها!");
+                return;
+            }
+            
+            document.getElementById('game-status').innerText = `نتائج البحث عن لعبة: "${query}" (جاري جلب ألعاب الكمبيوتر والأندرويد المتاحة)...`;
+            
+            // محرك البحث يوجه الزائر تلقائياً لأرشيف الألعاب المفتوح للكلمة المبحوث عنها
+            const searchUrl = `https://gamesnacks.comsearch?q=${encodeURIComponent(query)}`;
+            document.getElementById('main-arcade-engine').src = searchUrl;
+        }
+
+        // دالة التنقل الفوري بين أقسام ألعاب الأندرويد والكمبيوتر
+        function changeCategory(type) {
+            let targetUrl = "https://gamesnacks.com";
+            let text = "";
+
+            if (type === 'action') {
+                targetUrl = "https://gamesnacks.comcategory/action";
+                text = "عرض ألعاب الأكشن والقتال المتاحة حالياً 💥";
+            } else if (type === 'racing') {
+                targetUrl = "https://gamesnacks.comcategory/racing";
+                text = "عرض ألعاب السيارات والسرعة ثلاثية الأبعاد 🏎️";
+            } else if (type === 'android' || type === 'pc') {
+                targetUrl = "https://gamesnacks.com";
+                text = "تم جلب ألعاب الأندرويد والكمبيوتر المتوافقة بدون تحميل 📱💻";
+            } else if (type === 'puzzle') {
+                targetUrl = "https://gamesnacks.comcategory/puzzle";
+                text = "عرض ألعاب الألغاز والذكاء الشاملة 🧩";
+            }
+
+            document.getElementById('game-status').innerText = text;
+            document.getElementById('main-arcade-engine').src = targetUrl;
+        }
+    </script>
+</body>
+</html>
